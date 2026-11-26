@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Fred Armenal | Full-Stack Web Developer</title>
+    <!-- Tailwind CSS v3 with Plugins -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                black: '#111827',
+                dark: '#1e232a',
+                gray: '#6b7280',
+                light: '#f9fafb',
+                accent: '#10b981',
+                badge: '#facc15'
+              }
+            },
+            fontFamily: {
+              sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            }
+          }
+        }
+      }
+    </script>
+    <!-- BEGIN: Custom Styles -->
+    <style data-purpose="custom-typography">
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+      body {
+        font-family: 'Inter', sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+    </style>
+    <style data-purpose="component-effects">
+      /* Subtle hover shadows and transitions for project cards */
+      .card-hover-effect {
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+      }
+
+      .card-hover-effect:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+      }
+    </style>
+    <!-- END: Custom Styles -->
+  </head>
+  <body class="bg-[#fafbfc] text-gray-800 min-h-screen flex flex-col selection:bg-gray-900 selection:text-white">
+    <!-- BEGIN: MainHeader -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+        <!-- Brand Logo -->
+        <a class="text-2xl font-black tracking-tighter text-gray-900 hover:opacity-80 transition-opacity" href="#home"> DREF </a>
+        <!-- Desktop & Tablet Navigation Links -->
+        <nav aria-label="Main Navigation" class="hidden md:flex items-center space-x-8 text-xs font-bold tracking-widest text-gray-600 uppercase">
+          <a class="hover:text-black transition-colors" href="#home">HOME</a>
+          <a class="hover:text-black transition-colors" href="#projects">MY PROJECTS</a>
+          <a class="hover:text-black transition-colors" href="#tools">TOOLS</a>
+          <a class="hover:text-black transition-colors" href="#contact">CONTACT</a>
+        </nav>
+        <!-- CTA Button -->
+        <div class="flex items-center space-x-3">
+          <a class="inline-flex items-center justify-center px-5 py-2.5 rounded-full text-xs font-bold tracking-wider text-white bg-gray-950 hover:bg-gray-800 transition-all shadow-sm" href="#contact"> Let's Connect </a>
+        </div>
+      </div>
+    </header>
+    <!-- END: MainHeader -->
+    <!-- BEGIN: MainContent -->
+    <main class="flex-grow">
+      <!-- BEGIN: HeroSection -->
+      <section class="py-12 md:py-20 lg:py-24 border-b border-gray-100 bg-white" data-purpose="hero-section" id="home">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <!-- Text Introduction -->
+            <div class="lg:col-span-7 flex flex-col items-start order-2 lg:order-1">
+              <!-- Availability Badge -->
+              <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/60 mb-6">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span class="text-xs font-semibold text-emerald-800 tracking-wide">Available for Work</span>
+              </div>
+              <!-- Profile Name & Role -->
+              <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-950 tracking-tight leading-none mb-3"> Fred Armenal </h1>
+              <h2 class="text-sm sm:text-base font-bold text-gray-900 uppercase tracking-widest mb-6"> FULL-STACK WEB DEVELOPER </h2>
+              <!-- Bio Description extracted verbatim -->
+              <p class="text-gray-600 text-sm sm:text-base leading-relaxed mb-8 max-w-xl text-justify sm:text-left"> I build responsive, scalable, and user-friendly web applications from front-end interfaces to back-end systems. Passionate about creating seamless digital experiences with modern web technologies. I specialize in developing dynamic websites, RESTful APIs, and database-driven applications while focusing on performance, security, and exceptional user experiences. Continuously learning and adapting to new technologies to create innovative digital solutions that solve real-world problems. </p>
+              <!-- Hero Action Buttons -->
+              <div class="flex flex-wrap items-center gap-4">
+                <a class="px-7 py-3 rounded-full text-xs font-bold tracking-wider text-white bg-gray-950 hover:bg-gray-800 transition-colors shadow-sm" href="#contact"> Let's Connect </a>
+                <a class="px-7 py-3 rounded-full text-xs font-bold tracking-wider text-gray-800 border border-gray-300 hover:border-gray-900 transition-colors" href="#projects"> View Projects </a>
+              </div>
+            </div>
+            <!-- Hero Developer Image Container -->
+            <div class="lg:col-span-5 flex justify-center order-1 lg:order-2">
+              <div class="w-full max-w-xs sm:max-w-sm lg:max-w-none rounded-3xl overflow-hidden shadow-xl border border-gray-100 bg-gray-100 aspect-[3/4] relative">
+                <img alt="Fred Armenal - Full-Stack Web Developer" class="w-full h-full object-cover object-center" src="profile.jpg" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- END: HeroSection -->
+      <!-- BEGIN: ProjectsSection -->
+      <section class="py-16 md:py-24" data-purpose="projects-showcase" id="projects">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <!-- Section Header -->
+          <div class="mb-12">
+            <p class="text-[11px] font-extrabold uppercase tracking-widest text-gray-400 mb-1"> SELECTED WORKS </p>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-950 tracking-tight"> My Projects </h2>
+          </div>
+          <!-- Project Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+            <!-- Card 1: E-Commerce API Documentation -->
+            <div class="bg-white rounded-2xl border border-gray-200/80 overflow-hidden card-hover-effect flex flex-col">
+              <!-- Mockup Thumbnail Header -->
+              <div class="relative bg-gray-950 text-white h-48 sm:h-52 flex flex-col items-center justify-center p-6 text-center select-none">
+                <span class="absolute top-4 left-4 text-[10px] font-bold text-amber-300 uppercase tracking-widest"> E-COMMERCE API </span>
+                <svg class="w-12 h-12 text-gray-400 mb-2 opacity-80" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24">
+                  <path d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <path d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0zM18.75 10.5h.008v.008h-.008V10.5z" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                <span class="text-sm font-black tracking-widest uppercase text-gray-200">IMAGE</span>
+                <span class="text-[10px] font-medium tracking-widest text-gray-400">COMING SOON</span>
+              </div>
+              <!-- Card Details -->
+              <div class="p-6 flex-grow flex flex-col justify-between">
+                <div>
+                  <h3 class="font-extrabold text-gray-950 text-base mb-2 uppercase tracking-wide"> E-COMMERCE API DOCUMENTATION </h3>
+                  <p class="text-xs sm:text-sm text-gray-600 leading-relaxed"> Dynamic E-Commerce Workflow Management. The system features dynamic routes for order processing, real-time inventory updates, and secure user authentication. It also supports seamless automated order reporting and comprehensive product management. Documented Backend API published publicly using Postman. </p>
+                </div>
+              </div>
+            </div>
+            <!-- Card 2: Course Booking API Documentation -->
+            <div class="bg-white rounded-2xl border border-gray-200/80 overflow-hidden card-hover-effect flex flex-col">
+              <div class="relative bg-gray-950 text-white h-48 sm:h-52 flex flex-col items-center justify-center p-6 text-center select-none">
+                <span class="absolute top-4 left-4 text-[10px] font-bold text-amber-300 uppercase tracking-widest"> COURSE BOOKING API DOCUMENTATION </span>
+                <svg class="w-12 h-12 text-gray-400 mb-2 opacity-80" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24">
+                  <path d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <path d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0zM18.75 10.5h.008v.008h-.008V10.5z" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                <span class="text-sm font-black tracking-widest uppercase text-gray-200">IMAGE</span>
+                <span class="text-[10px] font-medium tracking-widest text-gray-400">COMING SOON</span>
+              </div>
+              <div class="p-6 flex-grow flex flex-col justify-between">
+                <div>
+                  <h3 class="font-extrabold text-gray-950 text-base mb-2 uppercase tracking-wide"> COURSE BOOKING API DOCUMENTATION </h3>
+                  <p class="text-xs sm:text-sm text-gray-600 leading-relaxed"> RESTful API for managing course enrollments, featuring user registration, authentication, and retrieval of user details. Supports course creation, updates, archiving, activation, and student enrollment. Publicly documented using Postman. </p>
+                </div>
+              </div>
+            </div>
+            <!-- Card 3: Course Booking App -->
+            <div class="bg-white rounded-2xl border border-gray-200/80 overflow-hidden card-hover-effect flex flex-col">
+              <div class="relative bg-gray-950 text-white h-48 sm:h-52 flex flex-col items-center justify-center p-6 text-center select-none">
+                <span class="absolute top-4 left-4 text-[10px] font-bold text-amber-300 uppercase tracking-widest"> COURSE BOOKING APP </span>
+                <svg class="w-12 h-12 text-gray-400 mb-2 opacity-80" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24">
+                  <path d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <path d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0zM18.75 10.5h.008v.008h-.008V10.5z" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                <span class="text-sm font-black tracking-widest uppercase text-gray-200">IMAGE</span>
+                <span class="text-[10px] font-medium tracking-widest text-gray-400">COMING SOON</span>
+              </div>
+              <div class="p-6 flex-grow flex flex-col justify-between">
+                <div>
+                  <h3 class="font-extrabold text-gray-950 text-base mb-2 uppercase tracking-wide"> COURSE BOOKING APP </h3>
+                  <p class="text-xs sm:text-sm text-gray-600 leading-relaxed"> A MERN-stack course enrollment system featuring user registration, authentication, and profile management. Authenticated users can create, update, archive, and activate courses. The platform also allows users to browse available courses and enroll seamlessly. </p>
+                </div>
+              </div>
+            </div>
+            <!-- Card 4: E-Commerce App -->
+            <div class="bg-white rounded-2xl border border-gray-200/80 overflow-hidden card-hover-effect flex flex-col">
+              <div class="relative bg-gray-950 text-white h-48 sm:h-52 flex flex-col items-center justify-center p-6 text-center select-none">
+                <span class="absolute top-4 left-4 text-[10px] font-bold text-amber-300 uppercase tracking-widest"> E-COMMERCE APP </span>
+                <svg class="w-12 h-12 text-gray-400 mb-2 opacity-80" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24">
+                  <path d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <path d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0zM18.75 10.5h.008v.008h-.008V10.5z" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                <span class="text-sm font-black tracking-widest uppercase text-gray-200">IMAGE</span>
+                <span class="text-[10px] font-medium tracking-widest text-gray-400">COMING SOON</span>
+              </div>
+              <div class="p-6 flex-grow flex flex-col justify-between">
+                <div>
+                  <h3 class="font-extrabold text-gray-950 text-base mb-2 uppercase tracking-wide"> E-COMMERCE APP </h3>
+                  <p class="text-xs sm:text-sm text-gray-600 leading-relaxed"> MERN E-Commerce Platform. The platform features dynamic product catalog with filtering and sorting, real-time search, seamless cart updates, secure checkout, and a comprehensive admin dashboard with real-time analytics and user management capabilities. </p>
+                </div>
+              </div>
+            </div>
+            <!-- Card 5: Airline Booking System Mockup -->
+            <div class="bg-white rounded-2xl border border-gray-200/80 overflow-hidden card-hover-effect flex flex-col">
+              <div class="relative bg-gray-950 text-white h-48 sm:h-52 flex flex-col items-center justify-center p-6 text-center select-none">
+                <span class="absolute top-4 left-4 text-[10px] font-bold text-amber-300 uppercase tracking-widest"> AIRLINE BOOKING SYSTEM MOCKUP </span>
+                <svg class="w-12 h-12 text-gray-400 mb-2 opacity-80" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24">
+                  <path d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <path d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0zM18.75 10.5h.008v.008h-.008V10.5z" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                <span class="text-sm font-black tracking-widest uppercase text-gray-200">IMAGE</span>
+                <span class="text-[10px] font-medium tracking-widest text-gray-400">COMING SOON</span>
+              </div>
+              <div class="p-6 flex-grow flex flex-col justify-between">
+                <div>
+                  <h3 class="font-extrabold text-gray-950 text-base mb-2 uppercase tracking-wide"> AIRLINE BOOKING SYSTEM MOCKUP </h3>
+                  <p class="text-xs sm:text-sm text-gray-600 leading-relaxed"> Side Project: Conceptual design showcasing an intuitive UI for flight search, seat selection, and booking confirmation, focusing on user experience and workflow efficiency. </p>
+                </div>
+              </div>
+            </div>
+            <!-- Card 6: Airline Booking System Prototype -->
+            <div class="bg-white rounded-2xl border border-gray-200/80 overflow-hidden card-hover-effect flex flex-col">
+              <div class="relative bg-gray-950 text-white h-48 sm:h-52 flex flex-col items-center justify-center p-6 text-center select-none">
+                <span class="absolute top-4 left-4 text-[10px] font-bold text-amber-300 uppercase tracking-widest"> AIRLINE BOOKING SYSTEM PROTOTYPE </span>
+                <svg class="w-12 h-12 text-gray-400 mb-2 opacity-80" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24">
+                  <path d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <path d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0zM18.75 10.5h.008v.008h-.008V10.5z" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                <span class="text-sm font-black tracking-widest uppercase text-gray-200">IMAGE</span>
+                <span class="text-[10px] font-medium tracking-widest text-gray-400">COMING SOON</span>
+              </div>
+              <div class="p-6 flex-grow flex flex-col justify-between">
+                <div>
+                  <h3 class="font-extrabold text-gray-950 text-base mb-2 uppercase tracking-wide"> AIRLINE BOOKING SYSTEM PROTOTYPE </h3>
+                  <p class="text-xs sm:text-sm text-gray-600 leading-relaxed"> Side Project: Interactive prototype simulating end-to-end airline booking functionalities, including flight search, reservation, payment processing, and real-time ticket management. </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Capstone Cards Row (3 Columns) -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Capstone 1 -->
+            <div class="bg-white rounded-2xl border border-gray-200/80 overflow-hidden card-hover-effect flex flex-col">
+              <div class="relative bg-gray-950 text-white h-40 flex flex-col items-center justify-center p-4 text-center select-none">
+                <span class="absolute top-3 left-4 text-[9px] font-bold text-amber-300 uppercase tracking-widest"> CAPSTONE </span>
+                <svg class="w-10 h-10 text-gray-400 mb-1 opacity-80" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24">
+                  <path d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <path d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0zM18.75 10.5h.008v.008h-.008V10.5z" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                <span class="text-xs font-black tracking-widest uppercase text-gray-200">IMAGE</span>
+                <span class="text-[9px] font-medium tracking-widest text-gray-400">COMING SOON</span>
+              </div>
+              <div class="p-5 flex-grow">
+                <h4 class="font-extrabold text-gray-950 text-sm mb-1.5 uppercase tracking-wide"> SHORT COURSE CAPSTONE </h4>
+                <p class="text-xs text-gray-600 leading-relaxed"> Placeholder for your Short Course Capstone Project. </p>
+              </div>
+            </div>
+            <!-- Capstone 2 -->
+            <div class="bg-white rounded-2xl border border-gray-200/80 overflow-hidden card-hover-effect flex flex-col">
+              <div class="relative bg-gray-950 text-white h-40 flex flex-col items-center justify-center p-4 text-center select-none">
+                <span class="absolute top-3 left-4 text-[9px] font-bold text-amber-300 uppercase tracking-widest"> CAPSTONE </span>
+                <svg class="w-10 h-10 text-gray-400 mb-1 opacity-80" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24">
+                  <path d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <path d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0zM18.75 10.5h.008v.008h-.008V10.5z" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                <span class="text-xs font-black tracking-widest uppercase text-gray-200">IMAGE</span>
+                <span class="text-[9px] font-medium tracking-widest text-gray-400">COMING SOON</span>
+              </div>
+              <div class="p-5 flex-grow">
+                <h4 class="font-extrabold text-gray-950 text-sm mb-1.5 uppercase tracking-wide"> SHORT COURSE CAPSTONE </h4>
+                <p class="text-xs text-gray-600 leading-relaxed"> Placeholder for your Short Course Capstone Project. </p>
+              </div>
+            </div>
+            <!-- Capstone 3 -->
+            <div class="bg-white rounded-2xl border border-gray-200/80 overflow-hidden card-hover-effect flex flex-col">
+              <div class="relative bg-gray-950 text-white h-40 flex flex-col items-center justify-center p-4 text-center select-none">
+                <span class="absolute top-3 left-4 text-[9px] font-bold text-amber-300 uppercase tracking-widest"> CAPSTONE </span>
+                <svg class="w-10 h-10 text-gray-400 mb-1 opacity-80" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24">
+                  <path d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <path d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0zM18.75 10.5h.008v.008h-.008V10.5z" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                <span class="text-xs font-black tracking-widest uppercase text-gray-200">IMAGE</span>
+                <span class="text-[9px] font-medium tracking-widest text-gray-400">COMING SOON</span>
+              </div>
+              <div class="p-5 flex-grow">
+                <h4 class="font-extrabold text-gray-950 text-sm mb-1.5 uppercase tracking-wide"> SHORT COURSE CAPSTONE </h4>
+                <p class="text-xs text-gray-600 leading-relaxed"> Placeholder for your Short Course Capstone Project. </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- END: ProjectsSection -->
+      <!-- BEGIN: ToolsSection -->
+      <section class="py-16 md:py-24 bg-white border-y border-gray-100" data-purpose="tech-stack-showcase" id="tools">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <!-- Section Header -->
+          <div class="mb-14">
+            <p class="text-[11px] font-extrabold uppercase tracking-widest text-gray-400 mb-1"> SELECTED TOOLS </p>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-950 tracking-tight"> Tools </h2>
+          </div>
+          <!-- 3 Columns for Front-End, MERN, Other Tools -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16">
+            <!-- Category 1: Front-End -->
+            <div class="flex flex-col items-center text-center">
+              <h3 class="text-lg font-black tracking-tight text-gray-900 mb-8 uppercase"> FRONT-END </h3>
+              <div class="grid grid-cols-3 gap-5 items-center justify-items-center mb-5">
+                <!-- HTML5 Badge -->
+                <div class="w-16 h-16 rounded-xl bg-orange-500 text-white flex items-center justify-center shadow-md font-black text-2xl tracking-tighter hover:scale-105 transition-transform"> 5 </div>
+                <!-- CSS3 Badge -->
+                <div class="w-16 h-16 rounded-xl bg-sky-500 text-white flex items-center justify-center shadow-md font-black text-2xl tracking-tighter hover:scale-105 transition-transform"> 3 </div>
+                <!-- Bootstrap Badge -->
+                <div class="w-16 h-16 rounded-xl bg-indigo-700 text-white flex items-center justify-center shadow-md font-black text-2xl tracking-tighter hover:scale-105 transition-transform"> B </div>
+              </div>
+              <!-- JavaScript Badge -->
+              <div class="w-16 h-16 rounded-xl bg-amber-400 text-black flex items-center justify-center shadow-md font-black text-2xl tracking-tighter hover:scale-105 transition-transform"> JS </div>
+            </div>
+            <!-- Category 2: MERN -->
+            <div class="flex flex-col items-center text-center">
+              <h3 class="text-lg font-black tracking-tight text-gray-900 mb-8 uppercase"> MERN </h3>
+              <div class="flex items-center justify-center space-x-6 h-16 mt-2">
+                <!-- Node.js Logo Representation -->
+                <div class="flex items-center space-x-1.5 px-3 py-2 bg-emerald-50 rounded-xl border border-emerald-200 hover:scale-105 transition-transform">
+                  <svg class="w-8 h-8 text-emerald-600" fill="currentColor" viewbox="0 0 24 24">
+                    <path d="M12 2l9 5.2v10.4L12 23l-9-5.4V7.2L12 2zm0 2.3L4.8 8.5v7l7.2 4.2 7.2-4.2v-7L12 4.3z"></path>
+                  </svg>
+                  <span class="font-extrabold text-emerald-800 text-sm tracking-tight">node</span>
+                </div>
+                <!-- React Logo Representation -->
+                <div class="p-2 hover:scale-105 transition-transform text-cyan-400">
+                  <svg class="w-14 h-14" viewbox="-11.5 -10.23174 23 20.46348">
+                    <circle cx="0" cy="0" fill="#61dafb" r="2.05"></circle>
+                    <g fill="none" stroke="#61dafb" stroke-width="1">
+                      <ellipse rx="11" ry="4.2"></ellipse>
+                      <ellipse rx="11" ry="4.2" transform="rotate(60)"></ellipse>
+                      <ellipse rx="11" ry="4.2" transform="rotate(120)"></ellipse>
+                    </g>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <!-- Category 3: Other Tools -->
+            <div class="flex flex-col items-center text-center">
+              <h3 class="text-lg font-black tracking-tight text-gray-900 mb-8 uppercase"> OTHER TOOLS </h3>
+              <!-- Row 1: Sublime / Git -->
+              <div class="grid grid-cols-2 gap-6 items-center justify-items-center mb-5">
+                <!-- Sublime Text representation -->
+                <div class="w-16 h-16 rounded-xl bg-amber-500 text-white flex items-center justify-center shadow-md font-black text-2xl tracking-tighter hover:scale-105 transition-transform">
+                  <svg class="w-10 h-10 text-white" fill="currentColor" viewbox="0 0 24 24">
+                    <path d="M21.2 5.5l-9.1 5.3-2.9-1.7 9.1-5.3 2.9 1.7zm-6.2 3.6l-9.1 5.3-3.1-1.8 9.1-5.3 3.1 1.8zm-6.2 3.7l-6 3.5v-3.5l6-3.5v3.5zm12.4 1.9l-9.1 5.3-2.9-1.7 9.1-5.3 2.9 1.7z"></path>
+                  </svg>
+                </div>
+                <!-- Git Badge -->
+                <div class="w-16 h-16 rounded-xl bg-orange-600 text-white flex items-center justify-center shadow-md hover:scale-105 transition-transform">
+                  <svg class="w-10 h-10" fill="currentColor" viewbox="0 0 24 24">
+                    <path d="M2.6 10.59L10.6 2.6c.8-.8 2.08-.8 2.88 0l8 8c.8.8.8 2.08 0 2.88l-8 8a2.04 2.04 0 01-2.88 0l-8-8a2.04 2.04 0 010-2.89zm10.74 5.36c.2.2.49.29.77.25.29-.05.54-.2.69-.43l2.8-2.8a.996.996 0 10-1.41-1.41l-2.09 2.09V8.04a1.75 1.75 0 10-1.5 0v4.71a1.75 1.75 0 00.74 3.2z"></path>
+                  </svg>
+                </div>
+              </div>
+              <!-- Row 2: Postman Badge -->
+              <div class="w-16 h-16 rounded-full bg-orange-500 text-white flex items-center justify-center shadow-md hover:scale-105 transition-transform">
+                <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+                  <path d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 006.16-12.12A14.98 14.98 0 009.631 8.41m5.96 5.96a14.926 14.926 0 01-5.841 2.58m-.119-8.54a6 6 0 00-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 00-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 01-2.448-2.448 14.9 14.9 0 01.06-.312m5.44 5.44a6.002 6.002 0 01-5.44-5.44" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- END: ToolsSection -->
+      <!-- BEGIN: ContactSection -->
+      <section class="py-16 md:py-24" data-purpose="contact-form-and-location" id="contact">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <!-- Two Column Form & Info Container -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mb-16">
+            <!-- Contact Introduction & Socials -->
+            <div class="lg:col-span-5">
+              <p class="text-[11px] font-extrabold uppercase tracking-widest text-gray-400 mb-1"> GET IN TOUCH </p>
+              <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-950 tracking-tight mb-4"> Contact Us </h2>
+              <p class="text-sm text-gray-600 leading-relaxed mb-8"> Have an upcoming project, freelance inquiry, or design consultation in mind? Send a message and I'll get back to you within 24 hours. </p>
+              <!-- Social Links -->
+              <div class="flex items-center space-x-3">
+                <!-- X (Twitter) -->
+                <a aria-label="X (formerly Twitter)" class="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center text-gray-700 hover:border-black hover:text-black transition-colors" href="#">
+                  <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+                  </svg>
+                </a>
+                <!-- Instagram -->
+                <a aria-label="Instagram" class="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center text-gray-700 hover:border-black hover:text-black transition-colors" href="#">
+                  <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path>
+                  </svg>
+                </a>
+                <!-- LinkedIn -->
+                <a aria-label="LinkedIn" class="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center text-gray-700 hover:border-black hover:text-black transition-colors" href="#">
+                  <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24">
+                    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path>
+                  </svg>
+                </a>
+                <!-- GitHub -->
+                <a aria-label="GitHub" class="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center text-gray-700 hover:border-black hover:text-black transition-colors" href="#">
+                  <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24">
+                    <path clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" fill-rule="evenodd"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+            <!-- Contact Form Card -->
+            <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/90 shadow-sm">
+              <form action="#" class="space-y-4" method="POST" onsubmit="event.preventDefault();">
+                <!-- First and Last Name -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-semibold text-gray-700 mb-1.5" for="first-name">First Name</label>
+                    <input class="w-full text-xs rounded-xl border border-gray-300 py-2.5 px-3.5 focus:border-gray-900 focus:ring-gray-900" id="first-name" name="first-name" placeholder="Fred" type="text" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-gray-700 mb-1.5" for="last-name">Last Name</label>
+                    <input class="w-full text-xs rounded-xl border border-gray-300 py-2.5 px-3.5 focus:border-gray-900 focus:ring-gray-900" id="last-name" name="last-name" placeholder="Armenal" type="text" />
+                  </div>
+                </div>
+                <!-- Email Address -->
+                <div>
+                  <label class="block text-xs font-semibold text-gray-700 mb-1.5" for="email">Email Address</label>
+                  <input class="w-full text-xs rounded-xl border border-gray-300 py-2.5 px-3.5 focus:border-gray-900 focus:ring-gray-900" id="email" name="email" placeholder="dref@example.com" type="email" />
+                </div>
+                <!-- Contact Number -->
+                <div>
+                  <label class="block text-xs font-semibold text-gray-700 mb-1.5" for="contact-number">Contact Number</label>
+                  <input class="w-full text-xs rounded-xl border border-gray-300 py-2.5 px-3.5 focus:border-gray-900 focus:ring-gray-900" id="contact-number" name="contact-number" placeholder="+63" type="tel" />
+                </div>
+                <!-- Message -->
+                <div>
+                  <label class="block text-xs font-semibold text-gray-700 mb-1.5" for="message">Message</label>
+                  <textarea class="w-full text-xs rounded-xl border border-gray-300 py-2.5 px-3.5 focus:border-gray-900 focus:ring-gray-900" id="message" name="message" placeholder="Tell me about your project, timeline, and goals..." rows="4"></textarea>
+                </div>
+                <!-- Submit Button -->
+                <div class="pt-2">
+                  <button class="w-full sm:w-auto px-8 py-3 rounded-full text-xs font-bold tracking-wider text-white bg-gray-950 hover:bg-gray-800 transition-colors shadow-sm" type="submit"> Send Message </button>
+                </div>
+              </form>
+            </div>
+          </div>
+          <!-- Location Map Container (Taguig, Metro Manila) -->
+          <div class="w-full rounded-2xl overflow-hidden border border-gray-200/90 shadow-md relative h-80 sm:h-96 bg-[#2d3748]">
+            <!-- Simulated Google Map Layer -->
+            <iframe allowfullscreen="" class="w-full h-full border-0 filter contrast-105" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d61798.810694119855!2d121.01831894901633!3d14.52044810757303!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397c8d26786a347%3A0x6b6c07a3c3e8093!2sTaguig%2C%20Metro%20Manila!5e0!3m2!1sen!2sph!4v1700000000000!5m2!1sen!2sph" title="Location Map"></iframe>
+            <!-- Location Badge Overlay (Exact replica of screenshot top-left card) -->
+            <div class="absolute top-4 left-4 bg-white/95 backdrop-blur-sm rounded-lg p-3 shadow-lg border border-gray-200 max-w-[210px] select-none pointer-events-auto">
+              <h4 class="text-xs font-bold text-gray-950">Taguig</h4>
+              <p class="text-[11px] text-gray-600 mb-2">Taguig, Metro Manila</p>
+              <a class="inline-flex items-center space-x-1.5 text-[11px] font-semibold text-blue-600 hover:text-blue-800" href="https://maps.google.com/?q=Taguig,Metro+Manila" rel="noopener noreferrer" target="_blank">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+                  <path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                <span>Open in Maps</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- END: ContactSection -->
+    </main>
+    <!-- END: MainContent -->
+    <!-- BEGIN: MainFooter -->
+    <footer class="bg-white border-t border-gray-100 py-12" data-purpose="site-footer">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Upper Footer Row: Logo, Navigation, Connect CTA -->
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-gray-100">
+          <!-- Logo -->
+          <a class="text-2xl font-black tracking-tighter text-gray-950" href="#home"> DREF </a>
+          <!-- Footer Navigation Links -->
+          <nav aria-label="Footer Navigation" class="flex flex-wrap items-center justify-center gap-6 sm:gap-8 text-xs font-bold tracking-widest text-gray-600 uppercase">
+            <a class="hover:text-black transition-colors" href="#home">HOME</a>
+            <a class="hover:text-black transition-colors" href="#projects">MY PROJECTS</a>
+            <a class="hover:text-black transition-colors" href="#tools">TOOLS</a>
+            <a class="hover:text-black transition-colors" href="#contact">CONTACT</a>
+          </nav>
+          <!-- CTA Button -->
+          <div>
+            <a class="inline-flex items-center justify-center px-6 py-2.5 rounded-full text-xs font-bold tracking-wider text-white bg-gray-950 hover:bg-gray-800 transition-colors shadow-sm" href="#contact"> Let's Connect </a>
+          </div>
+        </div>
+        <!-- Lower Footer Row: Copyright & Back to Top -->
+        <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-4">
+          <p class="text-center sm:text-left"> © 2026 DREF. All Rights Reserved. </p>
+          <!-- Back to Top Button -->
+          <a aria-label="Back to Top" class="w-9 h-9 rounded-full bg-gray-950 text-white flex items-center justify-center hover:bg-gray-800 transition-all shadow-sm hover:-translate-y-0.5" href="#home">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+              <path d="M4.5 15.75l7.5-7.5 7.5 7.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </footer>
+    <!-- END: MainFooter -->
+  </body>
+</html>
